@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/office.svg" width="100%" alt="Animated pixel-art executive office. The window shows live Chennai weather, the monitor lists my latest commits and the shelf holds one binder per language." />
+<img src="assets/office.svg" width="100%" alt="Animated pixel-art executive office. The window shows live Chennai weather, the monitor lists my latest commits and the shelf holds my degrees and work experience." />
 
 ### PGDM Candidate @ Great Lakes | Product & Data Strategy
 
