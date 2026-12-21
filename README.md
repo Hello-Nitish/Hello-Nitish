@@ -20,45 +20,6 @@ Today I am a **PGDM candidate (2025-27) at Great Lakes Institute of Management, 
 
 ---
 
-## 🏢 How to read the office above
-
-The scene at the top is not a stock illustration. Every part of it is drawn from live data and redrawn automatically.
-
-| In the scene | What it means | Where the data comes from |
-| :--- | :--- | :--- |
-| 🪟 **Window** | The real weather in Chennai right now: clear, cloudy, rain or storm, day or night | [Open-Meteo](https://open-meteo.com/) |
-| 🖥️ **Monitor** | My most recent commits, scrolling as they would in a status brief | GitHub, public repositories |
-| 📚 **Bookshelf** | One binder per language I build in, ordered by how much code I have written in it | GitHub, repository languages |
-| 🪪 **Nameplate and diploma** | Who is sitting in the office, and the programme I am completing | Static |
-| ⏱️ **"Updated" stamp** | When the scene was last redrawn | Set on every refresh |
-
-Captions in the scene take turns pointing at the window, the monitor and the shelf, so you do not have to guess.
-
----
-
-## 🧭 My journey
-
-<img src="assets/journey.svg" width="100%" alt="Career journey: B.Tech in AI 2020, ANDRIOS Club 2021, paper presentation and ideathon winner 2023, NSIC internship 2023, Naan Mudhalvan top 100 in 2024, FSS internship 2024, Data Scientist at L&T Realty December 2024, PGDM at Great Lakes 2025, business trainee at Incorp Advisory April 2026." />
-
-### Professional experience
-
-| Role | Where | When | What I did |
-| :--- | :--- | :--- | :--- |
-| **Business Management Trainee** | Incorp Advisory Services, Tech Transformation Team | Apr - Jun 2026 | Evaluated emerging technologies and automation opportunities across four workstreams: AI-driven process automation, KYC and eSign providers, OCR and identity-verification APIs, and Microsoft Copilot training partners. |
-| **Data Scientist** | L&T Realty, Chennai | Dec 2024 - Jun 2025 | Worked on voice bots and process automation to solve business challenges, using machine learning and data analytics to improve operational efficiency. |
-| **Intern** | The Zigma Technologies India | Nov 2024 | Sharpened data analysis and visualisation with Apache Superset, and built system-administration skills with IPFS and Ubuntu. |
-| **Intern** | FSS (Financial Software & Systems) | Jun - Jul 2024 | Practised data mapping and customer segmentation, and worked on banking data anomaly detection. |
-| **Intern** | NSIC | Jan - Feb 2023 | Applied OpenCV image-processing algorithms to object detection, tracking and classification. |
-
-### Education
-
-| Programme | Institution | Years | Highlights |
-| :--- | :--- | :--- | :--- |
-| **PGDM** (MBA equivalent) | Great Lakes Institute of Management | 2025 - 2027 | Bridging a technical AI and data-science background with business strategy. Focus on operations and finance, with an emphasis on data-driven decision-making. |
-| **B.Tech, Artificial Intelligence** | Easwari Engineering College (SRM Group) | 2020 - 2024 | 8.22 CGPA. Machine learning, data science and visualisation with Tableau and KNIME. |
-
----
-
 ## 🧰 What I work with
 
 <img src="assets/capabilities.svg" width="100%" alt="Capabilities. Core competencies: product management, business strategy, business analytics, management consulting, operations and supply chain, data strategy, marketing research, leadership. Tech stack: Python, Go, HTML, CSS, JavaScript, Gen AI, vibe coding, agentic AI, Tableau, Linux. Tools: MS Office, n8n, Apache Superset, KNIME, Git and GitHub, Jupyter, IPFS, Canva." />
