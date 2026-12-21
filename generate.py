@@ -14,7 +14,6 @@ from xml.sax.saxutils import escape
 USER = "Hello-Nitish"
 NAME = "NITISH KUMAR P"
 SKIP = {"Atlantor", "claude-sop-skills", USER}  # not showcased
-SHELF = ["Python", "Go", "HTML", "CSS", "JavaScript"]  # only the languages the profile claims
 SPINES = ["#c9a45c", "#7d2e36", "#2f5d50", "#35557a", "#8a6a3f"]
 MID = 'text-anchor="middle"'
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -67,10 +66,8 @@ def collect(now):
     api = "https://api.github.com"
     repos = [r for r in get(f"{api}/users/{USER}/repos?per_page=100") if not r["fork"] and r["name"] not in SKIP]
     since = (now - timedelta(days=371)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    commits, langs = [], {}
+    commits = []
     for repo in repos:
-        for lang, size in get(f"{api}/repos/{USER}/{repo['name']}/languages").items():
-            langs[lang] = langs.get(lang, 0) + size
         for page in range(1, 11):
             batch = get(f"{api}/repos/{USER}/{repo['name']}/commits?author={USER}&since={since}&per_page=100&page={page}")
             for c in batch:
@@ -88,7 +85,6 @@ def collect(now):
         "repos": len(repos),
         "info": {r["name"]: r for r in repos},
         "commits": commits,
-        "langs": sorted((l for l in SHELF if l in langs), key=lambda l: -langs[l]),
         "temp": None if w["temperature_2m"] is None else round(w["temperature_2m"]),
         "code": w["weather_code"],
         "day": bool(w["is_day"]),
@@ -148,6 +144,22 @@ def chip_rows(items, width, size=14):
     return rows + [row]
 
 
+SHELF_BOOKS = [("UG", "B.Tech AI"), ("INTERN", "Interns"), ("WORK", "L&T Realty"), ("PG", "PGDM"), ("WORK", "Incorp")]
+
+
+def shelf_books():
+    """One binder per education or work stage: a tag on top, the title running down the spine."""
+    out = []
+    for i, (tag, title) in enumerate(SHELF_BOOKS):
+        x = 714 + i * 42
+        size = 11 if len(title) <= 8 else 10
+        out.append(f'<g class="rise" style="animation-delay:{.7 + i * .15:.2f}s">'
+                   f'{box(x, 62, 34, 98, SPINES[i])}{box(x, 90, 34, 3, "#e9e2d0")}'
+                   + text(x + 17, 82, tag, 9, "#fdf8ea", MONO, MID)
+                   + text(0, 0, title, size, "#fdf8ea", MONO, MID + ' transform="translate(%d 127) rotate(-90)"' % (x + 21)) + '</g>')
+    return "".join(out)
+
+
 # ---------------------------------------------------------------- office scene
 def office(d, now):
     kind = sky_kind(d["code"])
@@ -193,14 +205,10 @@ def office(d, now):
     o.append(f'<g class="drop">{box(356, 30, 300, 54, BRASS)}{box(362, 36, 288, 42, "#141a28")}'
              + text(506, 66, NAME, 25, GOLD, SERIF, MID + ' letter-spacing="2"') + '</g>')
 
-    # bookshelf: one binder per language, each slides up in turn
+    # bookshelf: degrees and work experience, each binder slides up in turn
     o += [box(696, 40, 236, 250, "#4a3323"), box(704, 48, 220, 234, "#2b1d14")]
     o += [box(704, y, 220, 8, "#6b4a30") for y in (160, 274)]
-    for i, lang in enumerate(d["langs"][:5]):
-        x = 714 + i * 42
-        o.append(f'<g class="rise" style="animation-delay:{.7 + i * .15:.2f}s">'
-                 f'{box(x, 62, 34, 98, SPINES[i])}{box(x, 74, 34, 4, "#e9e2d0")}{box(x, 144, 34, 4, "#e9e2d0")}'
-                 + text(0, 0, lang, 11, "#fdf8ea", MONO, MID + ' transform="translate(%d 111) rotate(-90)"' % (x + 21)) + '</g>')
+    o.append(shelf_books())
     o += [box(716, 184, 96, 72, BRASS), box(722, 190, 84, 60, IVORY),
           text(764, 214, "PGDM", 16, NAVY, SERIF, 'text-anchor="middle"'),
           text(764, 234, "'27", 14, NAVY, SERIF, 'text-anchor="middle"'),
@@ -253,7 +261,7 @@ def office(d, now):
     total = 18
     o.append(callout(84, 330, 232, "WINDOW  ·  live Chennai weather", (174, 312, 174, 330), "c1", total, 1.5, 5.5))
     o.append(callout(330, 414, 262, "MONITOR  ·  my latest commits", (510, 414, 510, 318), "c2", total, 7.5, 11.5))
-    o.append(callout(690, 292, 242, "SHELF  ·  languages I build in", (816, 290, 816, 292), "c3", total, 13.5, 17))
+    o.append(callout(636, 292, 296, "SHELF  ·  degrees and work experience", (816, 290, 816, 292), "c3", total, 13.5, 17))
     o.append("</g>")
 
     css = (f".scroll{{animation:scroll {len(lines) * 2}s linear infinite}}"
@@ -277,7 +285,7 @@ def office(d, now):
            ".leaf{transform-box:fill-box;transform-origin:50% 100%;animation:leaf 5s ease-in-out infinite alternate}"
            "@keyframes leaf{to{transform:rotate(3deg)}}")
     label = (f"Animated pixel-art executive office. Chennai weather: {wx.lower()}. "
-             "The monitor lists my latest commits and the shelf holds one binder per language.")
+             "The monitor lists my latest commits and the shelf holds my degrees and work experience.")
     return svg(960, 440, label, css, "".join(o))
 
 
@@ -449,5 +457,5 @@ if __name__ == "__main__":
              "journey.svg": journey()}
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
-    print(f"{len(data['commits'])} commits, {data['repos']} repos, {data['langs']}, "
+    print(f"{len(data['commits'])} commits, {data['repos']} repos, "
           f"{data['temp']}C {sky_kind(data['code'])}, wrote {len(files)} images")
