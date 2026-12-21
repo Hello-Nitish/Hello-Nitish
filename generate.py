@@ -1,7 +1,7 @@
 """Executive Studio: builds the animated profile images from public GitHub data and Chennai weather.
 
 Stdlib only. GITHUB_TOKEN is optional (raises the API rate limit).
-Outputs (assets/): office, summary, capabilities, project-*, report (all .svg).
+Outputs (assets/): office, summary, capabilities, journey, report (all .svg).
 """
 import json
 import os
@@ -23,35 +23,6 @@ MONO = "font-family:'Courier New',monospace;font-weight:700"
 SERIF = "font-family:Georgia,'Times New Roman',serif"
 NAVY, PANEL, BRASS, GOLD, IVORY, MUTED, MINT = "#1b2233", "#232c42", "#b08d57", "#e7c983", "#f1ead8", "#b9a98d", "#9fe0c0"
 
-PROJECTS = [
-    dict(repo="Interview_IQ", slug="interviewiq", title="InterviewIQ", kicker="AI PLACEMENT COACH",
-         why="Static question banks and blind resume scanners do not prepare anyone for a real interview. "
-             "InterviewIQ reads a resume and a job description, finds the gaps, tests the candidate, "
-             "and turns the result into a 7-day study plan.",
-         steps=["Resume + JD", "Fit analysis", "Question bank", "Test + voice", "Readiness", "7-day plan"],
-         stack="Go · Python · Google Gemini"),
-    dict(repo=None, slug="smart-vegetation", title="Smart Vegetation Management",
-         kicker="NAAN MUDHALVAN  ·  GOVT OF TAMIL NADU",
-         why="Satellite imagery and machine learning applied to agricultural optimisation, built for the Naan "
-             "Mudhalvan programme of the Government of Tamil Nadu. It placed in the top 100 of a state-level competition.",
-         steps=["Top 100 · state level", "Satellite imagery", "Machine learning"],
-         stack="Data Science · ML · Mapping", period="Jan 2024 - Sep 2024", note="Top 100 in Tamil Nadu"),
-    dict(repo=None, slug="waga", title="WAGA: artistic AI voice assistant", kicker="USER EXPERIENCE  ·  AI",
-         why="A web experience paired with an artistic AI voice assistant, built to improve how people interact "
-             "with a site through a multi-modal voice bot and an interactive, artistic interface.",
-         steps=["Multi-modal voice bot", "Artistic interactive UX", "Web design"],
-         stack="AI · Web Design · Voice Assistant", period="Mar 2023 - Apr 2024", note="User experience project"),
-    dict(repo="Portfolio", slug="portfolio", title="Portfolio", kicker="PERSONAL WEBSITE",
-         why="One home for my profile, experience and work. It is a fast static site with no framework "
-             "and no build step, published on GitHub Pages at nitishkumar.online.",
-         steps=["Home", "Experience", "Education", "Awards", "Volunteering", "Blogs", "Contact"],
-         stack="HTML · CSS · JavaScript"),
-    dict(repo="PROJECT", slug="face-recognition", title="Face recognition with SVM", kicker="MACHINE-LEARNING NOTEBOOK",
-         why="A hands-on classifier: turn face images into feature vectors and train a Support Vector "
-             "Machine to tell people apart from their faces, then measure how often it is right.",
-         steps=["Load images", "Grayscale", "Flatten", "80/20 split", "Train SVC", "Accuracy"],
-         stack="Python · scikit-learn"),
-]
 CAPS_TOP = ("Core competencies", "The business side of my profile: strategy, analytics, operations and leadership.",
             ["Product Management", "Business Strategy", "Business Analytics", "Management Consulting",
              "Operations & Supply Chain", "Data Strategy", "Marketing Research", "Leadership"])
@@ -421,49 +392,6 @@ def journey():
                css, "".join(o))
 
 
-# ---------------------------------------------------------------- project cards
-def project_card(p, d):
-    info = d["info"].get(p["repo"], {}) if p["repo"] else {}
-    numbered = p["repo"] is not None
-    n_commits = sum(1 for c in d["commits"] if c[1] == p["repo"])
-    pushed = info.get("pushed_at", "")[:10]
-    pushed = datetime.fromisoformat(pushed).strftime("%d %b %Y") if pushed else "n/a"
-    steps, n = p["steps"], len(p["steps"])
-    total = n * 1.2 + 1.2
-    o = [box(0, 0, 960, 270, NAVY), f'<g class="slide">{box(16, 10, 928, 250, PANEL)}{box(16, 10, 6, 250, BRASS)}',
-         '<clipPath id="top"><rect x="16" y="10" width="928" height="3"/></clipPath>',
-         '<g clip-path="url(#top)">' + box(16, 10, 120, 3, GOLD, 'class="shim"') + '</g>',
-         text(44, 44, p["kicker"], 12, GOLD), text(44, 82, p["title"], 32, IVORY, SERIF),
-         text(928, 44, p["stack"], 13, MINT, MONO, 'text-anchor="end"')]
-    for j, ln in enumerate(textwrap.wrap(p["why"], 104)):
-        o.append(text(44, 112 + j * 19, ln, 13, MUTED))
-    gap = 10
-    nw = (872 - gap * (n - 1)) / n
-    css = ""
-    for i, label in enumerate(steps):
-        x = 44 + i * (nw + gap)
-        o.append(box(x, 168, nw, 44, "#0b0e14"))
-        if numbered:
-            o += [text(x + 10, 186, f"{i + 1:02d}", 11, BRASS), text(x + 10, 203, label, 12, IVORY)]
-        else:
-            o += [box(x + 12, 186, 8, 8, GOLD), text(x + 30, 195, label, 13, IVORY)]
-        o.append(box(x, 168, nw, 44, GOLD, f'class="lit" style="animation:l{i} {total}s linear infinite"'))
-        a, b = i * 1.2, i * 1.2 + 1.2
-        pct = lambda s: f"{s / total * 100:.2f}%"
-        css += f"@keyframes l{i}{{0%,{pct(a)}{{opacity:0}}{pct(a + .25)},{pct(b - .1)}{{opacity:.28}}{pct(b + .2)},100%{{opacity:0}}}}"
-        if numbered and i < n - 1:
-            o.append(box(x + nw, 189, gap, 2, BRASS))
-    if numbered:
-        foot = [text(44, 242, f"● {info.get('language') or 'n/a'}", 12, MINT), text(200, 242, f"Updated {pushed}", 12, MUTED),
-                text(400, 242, f"{n_commits} commits in 12 months", 12, MUTED),
-                text(928, 242, "github.com/Hello-Nitish/" + p["repo"], 12, GOLD, MONO, 'text-anchor="end"')]
-    else:
-        foot = [text(44, 242, "● " + p["period"], 12, MINT), text(300, 242, p["note"], 12, MUTED),
-                text(928, 242, "nitishkumar.online", 12, GOLD, MONO, 'text-anchor="end"')]
-    o += foot + ["</g>"]
-    return svg(960, 270, f"{p['title']}: {p['kicker'].lower()}. Steps: {', '.join(steps)}.", css + ".lit{opacity:0}", "".join(o))
-
-
 # ---------------------------------------------------------------- activity report
 def report(d, now):
     per_day = {}
@@ -519,7 +447,6 @@ if __name__ == "__main__":
     files = {"office.svg": office(data, now), "summary.svg": summary(), "capabilities.svg": capabilities(),
              "report.svg": report(data, now),
              "journey.svg": journey()}
-    files.update({f"project-{p['slug']}.svg": project_card(p, data) for p in PROJECTS})
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
     print(f"{len(data['commits'])} commits, {data['repos']} repos, {data['langs']}, "
