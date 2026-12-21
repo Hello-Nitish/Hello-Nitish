@@ -12,7 +12,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 USER = "Hello-Nitish"
-NAME = "NITISH KUMAR"
+NAME = "NITISH KUMAR P"
 SKIP = {"Atlantor", "claude-sop-skills", USER}  # not showcased
 SHELF = ["Python", "Go", "HTML", "CSS", "JavaScript"]  # only the languages the profile claims
 SPINES = ["#c9a45c", "#7d2e36", "#2f5d50", "#35557a", "#8a6a3f"]
@@ -197,7 +197,7 @@ def office(d, now):
 
     # brass nameplate drops in
     o.append(f'<g class="drop">{box(356, 30, 300, 54, BRASS)}{box(362, 36, 288, 42, "#141a28")}'
-             + text(506, 66, NAME, 26, GOLD, SERIF, MID + ' letter-spacing="3"') + '</g>')
+             + text(506, 66, NAME, 25, GOLD, SERIF, MID + ' letter-spacing="2"') + '</g>')
 
     # bookshelf: one binder per language, each slides up in turn
     o += [box(696, 40, 236, 250, "#4a3323"), box(704, 48, 220, 234, "#2b1d14")]
