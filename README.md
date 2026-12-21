@@ -32,27 +32,13 @@ Today I am a **PGDM candidate (2025-27) at Great Lakes Institute of Management, 
 
 ## 🚀 Selected work
 
-Each card shows what the project is for and what it involves. Cards for repositories carry live numbers and open the repo when selected.
+Each project has its own repository, with a full animated walkthrough in its README.
 
-<a href="https://github.com/Hello-Nitish/Interview_IQ"><img src="assets/project-interviewiq.svg" width="100%" alt="InterviewIQ, an AI placement coach. Steps: resume and job description, fit analysis, question bank, test and voice interview, readiness score, 7-day plan." /></a>
-
-**Why it matters:** placement preparation is usually a list of questions and a resume score. InterviewIQ treats it as a loop of measuring, practising and re-measuring, and it was built as a capstone for the MBA Digital Transformation curriculum together with Jeevana.
-
-<a href="https://nitishkumar.online/"><img src="assets/project-smart-vegetation.svg" width="100%" alt="Smart Vegetation Management for Naan Mudhalvan, Government of Tamil Nadu: satellite imagery and machine learning, top 100 in a state-level competition." /></a>
-
-**Why it matters:** it applies data science to a real-world problem, agriculture, and earned a top-100 place among teams across Tamil Nadu.
-
-<a href="https://nitishkumar.online/"><img src="assets/project-waga.svg" width="100%" alt="WAGA, a web experience with an artistic AI voice assistant: a multi-modal voice bot and an interactive artistic interface." /></a>
-
-**Why it matters:** it explores how voice and design can make a website feel more human, which is the same user-centric thinking I bring to product work.
-
-<a href="https://github.com/Hello-Nitish/Portfolio"><img src="assets/project-portfolio.svg" width="100%" alt="Portfolio website with seven pages: home, experience, education, awards, volunteering, blogs and contact." /></a>
-
-**Why it matters:** it is the long-form version of this page: the full timeline of education, experience, achievements and volunteering, live at [nitishkumar.online](https://nitishkumar.online/).
-
-<a href="https://github.com/Hello-Nitish/PROJECT"><img src="assets/project-face-recognition.svg" width="100%" alt="Face recognition with an SVM classifier. Steps: load images, grayscale, flatten, 80/20 split, train, accuracy." /></a>
-
-**Why it matters:** a compact, end-to-end machine-learning exercise, from raw images to an accuracy score, that shows the fundamentals behind larger AI systems.
+| Project | What it is | Open |
+| :--- | :--- | :--- |
+| **InterviewIQ** | AI placement coach: matches a resume to a job description, runs a timed test and voice practice, and builds a 7-day study plan | [Repository →](https://github.com/Hello-Nitish/Interview_IQ) |
+| **Portfolio** | My personal website: profile, experience and work, built with plain HTML, CSS and JavaScript | [Repository →](https://github.com/Hello-Nitish/Portfolio) · [Live site](https://nitishkumar.online/) |
+| **Face recognition with SVM** | A notebook that trains a Support Vector Machine to tell people apart from face images | [Repository →](https://github.com/Hello-Nitish/PROJECT) |
 
 ---
 
