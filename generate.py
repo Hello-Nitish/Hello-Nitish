@@ -12,7 +12,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 USER = "Hello-Nitish"
-NAME = "NITISH KUMAR P"
+NAME = "NITISH KUMAR"
 SKIP = {"Atlantor", "claude-sop-skills", USER}  # not showcased
 SHELF = ["Python", "Go", "HTML", "CSS", "JavaScript"]  # only the languages the profile claims
 SPINES = ["#c9a45c", "#7d2e36", "#2f5d50", "#35557a", "#8a6a3f"]
@@ -30,6 +30,17 @@ PROJECTS = [
              "and turns the result into a 7-day study plan.",
          steps=["Resume + JD", "Fit analysis", "Question bank", "Test + voice", "Readiness", "7-day plan"],
          stack="Go · Python · Google Gemini"),
+    dict(repo=None, slug="smart-vegetation", title="Smart Vegetation Management",
+         kicker="NAAN MUDHALVAN  ·  GOVT OF TAMIL NADU",
+         why="Satellite imagery and machine learning applied to agricultural optimisation, built for the Naan "
+             "Mudhalvan programme of the Government of Tamil Nadu. It placed in the top 100 of a state-level competition.",
+         steps=["Top 100 · state level", "Satellite imagery", "Machine learning"],
+         stack="Data Science · ML · Mapping", period="Jan 2024 - Sep 2024", note="Top 100 in Tamil Nadu"),
+    dict(repo=None, slug="waga", title="WAGA: artistic AI voice assistant", kicker="USER EXPERIENCE  ·  AI",
+         why="A web experience paired with an artistic AI voice assistant, built to improve how people interact "
+             "with a site through a multi-modal voice bot and an interactive, artistic interface.",
+         steps=["Multi-modal voice bot", "Artistic interactive UX", "Web design"],
+         stack="AI · Web Design · Voice Assistant", period="Mar 2023 - Apr 2024", note="User experience project"),
     dict(repo="Portfolio", slug="portfolio", title="Portfolio", kicker="PERSONAL WEBSITE",
          why="One home for my profile, experience and work. It is a fast static site with no framework "
              "and no build step, published on GitHub Pages at nitishkumar.online.",
@@ -41,14 +52,26 @@ PROJECTS = [
          steps=["Load images", "Grayscale", "Flatten", "80/20 split", "Train SVC", "Accuracy"],
          stack="Python · scikit-learn"),
 ]
-CAPS = [
-    ("AI & automation", "Prototyping with generative AI, exploring agentic workflows and automating routine steps with n8n.",
-     ["Generative AI", "Vibe Coding", "Agentic AI", "n8n"]),
-    ("Languages", "What the projects on this page are written in: Python and Go for apps, the web trio for this site.",
-     ["Python", "Go", "HTML", "CSS", "JavaScript"]),
-    ("Data & productivity", "How I analyse, present and design: dashboards, office tooling, Linux and visual work.",
-     ["Tableau", "MS Office", "Linux", "Canva"]),
+CAPS_TOP = ("Core competencies", "The business side of my profile: strategy, analytics, operations and leadership.",
+            ["Product Management", "Business Strategy", "Business Analytics", "Management Consulting",
+             "Operations & Supply Chain", "Data Strategy", "Marketing Research", "Leadership"])
+CAPS_ROW = [
+    ("Tech stack", "What I build and prototype with: Python and Go for applications, the web trio for sites, "
+                   "and a focus on generative and agentic AI.",
+     ["Python", "Go", "HTML", "CSS", "JavaScript", "Gen AI", "Vibe Coding", "Agentic AI", "Tableau", "Linux"]),
+    ("Tools & platforms", "How I analyse, automate and collaborate: dashboards, data tools, workflow automation "
+                          "and version control.",
+     ["MS Office Suite", "n8n", "Apache Superset", "KNIME", "Git & GitHub", "Jupyter", "IPFS", "Canva"]),
 ]
+JOURNEY = [("2020", "B.Tech, AI", "Easwari Engineering College · 8.22 CGPA"),
+           ("2021", "ANDRIOS Club", "Secretary, then President"),
+           ("2023", "Winner", "Paper presentation and Ideathon"),
+           ("2023", "NSIC intern", "Image processing with OpenCV"),
+           ("2024", "Top 100", "Naan Mudhalvan, Govt of Tamil Nadu"),
+           ("2024", "FSS intern", "Banking data anomaly detection"),
+           ("Dec 2024", "Data Scientist", "L&T Realty · voice bots, automation"),
+           ("2025", "PGDM", "Great Lakes · MBA equivalent"),
+           ("Apr 2026", "Business Trainee", "Incorp Advisory · tech transformation")]
 
 BASE_CSS = (
     ".in{animation:in 1s ease-out both}@keyframes in{from{opacity:0}}"
@@ -197,7 +220,7 @@ def office(d, now):
 
     # brass nameplate drops in
     o.append(f'<g class="drop">{box(356, 30, 300, 54, BRASS)}{box(362, 36, 288, 42, "#141a28")}'
-             + text(506, 66, NAME, 25, GOLD, SERIF, MID + ' letter-spacing="2"') + '</g>')
+             + text(506, 66, NAME, 26, GOLD, SERIF, MID + ' letter-spacing="3"') + '</g>')
 
     # bookshelf: one binder per language, each slides up in turn
     o += [box(696, 40, 236, 250, "#4a3323"), box(704, 48, 220, 234, "#2b1d14")]
@@ -289,8 +312,8 @@ def office(d, now):
 
 # ---------------------------------------------------------------- about summary
 def summary():
-    lines = ["PGDM Candidate '27 · Great Lakes, Chennai", "Ex-Data Scientist · L&T Realty · 5+ internships",
-             "Bridging business strategy with AI & data science", "Exploring Agentic AI, Product & Operations"]
+    lines = ["PGDM Candidate '27 · Great Lakes, Chennai", "Data Scientist · L&T Realty · 2024-25",
+             "Interned: NSIC · FSS · Zigma · Incorp Advisory", "Focus: product & data strategy with Gen AI"]
     total = 20
     o = [box(0, 0, 960, 230, NAVY), box(32, 20, 600, 190, "#0b0e14"), box(32, 20, 600, 26, PANEL)]
     o += [box(46 + i * 18, 29, 8, 8, c) for i, c in enumerate(("#7d2e36", BRASS, "#2f5d50"))]
@@ -325,34 +348,83 @@ def summary():
 
 
 # ---------------------------------------------------------------- capabilities
+def measure(w, blurb, items):
+    lines = textwrap.wrap(blurb, int((w - 36) / 7.2))
+    rows = chip_rows(items, w - 36)
+    return lines, rows, 64 + len(lines) * 18 + 8 + len(rows) * 42 + 10
+
+
+def cap_card(i, x, y, w, h, title, blurb, items, delay):
+    lines, rows, _ = measure(w, blurb, items)
+    card = [box(x, y, w, h, PANEL), box(x, y, w, 3, BRASS),
+            f'<clipPath id="k{i}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath>',
+            f'<g clip-path="url(#k{i})">' + box(x, y, 90, 3, GOLD, 'style="animation:sh%d 4s ease-in-out %.1fs infinite"' % (i, i * 1.1)) + '</g>',
+            text(x + 18, y + 40, title, 22, GOLD, SERIF)]
+    for j, ln in enumerate(lines):
+        card.append(text(x + 18, y + 64 + j * 18, ln, 12, MUTED))
+    cy, k = y + 64 + len(lines) * 18 + 8, 0
+    for row in rows:
+        cx = x + 18
+        for label, cw in row:
+            card.append(f'<g class="rise" style="animation-delay:{.6 + delay + k * .08:.2f}s">'
+                        f'{box(cx, cy, cw, 32, "#0b0e14")}{box(cx, cy, 3, 32, BRASS)}{text(cx + 14, cy + 21, label, 14, IVORY)}</g>')
+            cx += cw + 10
+            k += 1
+        cy += 42
+    return f'<g class="rise" style="animation-delay:{delay:.1f}s">{"".join(card)}</g>', (
+        f"@keyframes sh{i}{{from{{transform:translateX(-100px)}}to{{transform:translateX({w + 10}px)}}}}")
+
+
 def capabilities():
-    o, css = [box(0, 0, 960, 330, NAVY)], ""
-    for i, (title, blurb, items) in enumerate(CAPS):
-        x = 32 + i * 308
-        o.append(f'<clipPath id="k{i}"><rect x="{x}" y="20" width="296" height="290"/></clipPath>')
-        card = [box(x, 20, 296, 290, PANEL), box(x, 20, 296, 3, BRASS),
-                f'<g clip-path="url(#k{i})">' + box(x, 20, 90, 3, GOLD, 'style="animation:sh%d 4s ease-in-out %.1fs infinite"' % (i, i * 1.3)) + '</g>',
-                text(x + 18, 58, title, 22, GOLD, SERIF)]
-        for j, ln in enumerate(textwrap.wrap(blurb, 34)):
-            card.append(text(x + 18, 86 + j * 18, ln, 12, MUTED))
-        y = 160
-        k = 0
-        for row in chip_rows(items, 262):
-            cx = x + 18
-            for label, w in row:
-                card.append(f'<g class="rise" style="animation-delay:{.7 + i * .15 + k * .12:.2f}s">'
-                            f'{box(cx, y, w, 32, "#0b0e14")}{box(cx, y, 3, 32, BRASS)}{text(cx + 14, y + 21, label, 14, IVORY)}</g>')
-                cx += w + 10
-                k += 1
-            y += 42
-        o.append(f'<g class="rise" style="animation-delay:{i * .2:.1f}s">{"".join(card)}</g>')
-        css += f"@keyframes sh{i}{{from{{transform:translateX(-100px)}}to{{transform:translateX(300px)}}}}"
-    return svg(960, 330, "Capabilities: AI and automation, languages, data and productivity tools.", css, "".join(o))
+    h1 = measure(896, CAPS_TOP[1], CAPS_TOP[2])[2]
+    h2 = max(measure(440, b, it)[2] for _, b, it in CAPS_ROW)
+    o, css = [box(0, 0, 960, 20 + h1 + 16 + h2 + 20, NAVY)], ""
+    parts = [(32, 20, 896, h1, *CAPS_TOP)] + [(32 + k * 456, 36 + h1, 440, h2, *c) for k, c in enumerate(CAPS_ROW)]
+    for i, (x, y, w, h, title, blurb, items) in enumerate(parts):
+        markup, kf = cap_card(i, x, y, w, h, title, blurb, items, i * .2)
+        o.append(markup)
+        css += kf
+    return svg(960, 20 + h1 + 16 + h2 + 20, "Capabilities: core competencies, tech stack, tools and platforms.", css, "".join(o))
+
+
+# ---------------------------------------------------------------- career journey
+def journey():
+    n, x0, step, ly = len(JOURNEY), 90, 97.5, 160
+    now_i = 7
+    o = [box(0, 0, 960, 320, NAVY),
+         box(40, ly - 1, 880, 3, BRASS, 'class="draw"'),
+         box(40, ly - 1, 26, 3, GOLD, 'class="travel"')]
+    for i, (when, title, sub) in enumerate(JOURNEY):
+        x = x0 + i * step
+        above = i % 2 == 0
+        top = 28 if above else 192
+        d = .4 + i * .3
+        tick_y = top + 100 if above else ly + 7
+        lines = textwrap.wrap(sub, 20)
+        label = [box(x - 75, top, 150, 100, PANEL), box(x - 75, top + (0 if above else 96), 150, 4, BRASS),
+                 text(x - 63, top + 24, when.upper(), 12, GOLD), text(x - 63, top + 46, title, 15, IVORY, SERIF)]
+        label += [text(x - 63, top + 66 + j * 15, ln, 11, MUTED) for j, ln in enumerate(lines[:2])]
+        o.append(f'<g class="rise" style="animation-delay:{d:.1f}s">'
+                 f'{box(x - 1, tick_y, 2, (ly - 7 - tick_y) if above else (top - tick_y), BRASS)}{"".join(label)}'
+                 f'{box(x - 7, ly - 6, 14, 14, GOLD)}</g>')
+        if i == now_i:
+            o.append(box(x - 7, ly - 6, 14, 14, "none", f'class="ring" stroke="{GOLD}" stroke-width="2"'))
+            o.append(f'<g class="rise" style="animation-delay:{d + .3:.1f}s">{box(x - 21, ly - 44, 42, 18, GOLD)}'
+                     f'{text(x, ly - 31, "NOW", 11, NAVY, MONO, MID)}</g>')
+    css = (".draw{transform-box:fill-box;transform-origin:0 50%;animation:draw 2.8s ease-out both}"
+           "@keyframes draw{from{transform:scaleX(0)}}"
+           ".travel{opacity:0;animation:travel 8s linear 3.2s infinite}"
+           "@keyframes travel{0%{opacity:0;transform:translateX(0)}5%{opacity:1}95%{opacity:1}100%{opacity:0;transform:translateX(854px)}}"
+           ".ring{transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}"
+           "@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}")
+    return svg(960, 320, "Career journey from B.Tech in AI in 2020 to the PGDM at Great Lakes, with roles at L&T Realty, FSS, NSIC and Incorp Advisory.",
+               css, "".join(o))
 
 
 # ---------------------------------------------------------------- project cards
 def project_card(p, d):
-    info = d["info"].get(p["repo"], {})
+    info = d["info"].get(p["repo"], {}) if p["repo"] else {}
+    numbered = p["repo"] is not None
     n_commits = sum(1 for c in d["commits"] if c[1] == p["repo"])
     pushed = info.get("pushed_at", "")[:10]
     pushed = datetime.fromisoformat(pushed).strftime("%d %b %Y") if pushed else "n/a"
@@ -370,17 +442,25 @@ def project_card(p, d):
     css = ""
     for i, label in enumerate(steps):
         x = 44 + i * (nw + gap)
-        o += [box(x, 168, nw, 44, "#0b0e14"), text(x + 10, 186, f"{i + 1:02d}", 11, BRASS),
-              text(x + 10, 203, label, 12, IVORY),
-              box(x, 168, nw, 44, GOLD, f'class="lit" style="animation:l{i} {total}s linear infinite"')]
+        o.append(box(x, 168, nw, 44, "#0b0e14"))
+        if numbered:
+            o += [text(x + 10, 186, f"{i + 1:02d}", 11, BRASS), text(x + 10, 203, label, 12, IVORY)]
+        else:
+            o += [box(x + 12, 186, 8, 8, GOLD), text(x + 30, 195, label, 13, IVORY)]
+        o.append(box(x, 168, nw, 44, GOLD, f'class="lit" style="animation:l{i} {total}s linear infinite"'))
         a, b = i * 1.2, i * 1.2 + 1.2
         pct = lambda s: f"{s / total * 100:.2f}%"
         css += f"@keyframes l{i}{{0%,{pct(a)}{{opacity:0}}{pct(a + .25)},{pct(b - .1)}{{opacity:.28}}{pct(b + .2)},100%{{opacity:0}}}}"
-        if i < n - 1:
+        if numbered and i < n - 1:
             o.append(box(x + nw, 189, gap, 2, BRASS))
-    o += [text(44, 242, f"● {info.get('language') or 'n/a'}", 12, MINT), text(200, 242, f"Updated {pushed}", 12, MUTED),
-          text(400, 242, f"{n_commits} commits in 12 months", 12, MUTED),
-          text(928, 242, "github.com/Hello-Nitish/" + p["repo"], 12, GOLD, MONO, 'text-anchor="end"'), "</g>"]
+    if numbered:
+        foot = [text(44, 242, f"● {info.get('language') or 'n/a'}", 12, MINT), text(200, 242, f"Updated {pushed}", 12, MUTED),
+                text(400, 242, f"{n_commits} commits in 12 months", 12, MUTED),
+                text(928, 242, "github.com/Hello-Nitish/" + p["repo"], 12, GOLD, MONO, 'text-anchor="end"')]
+    else:
+        foot = [text(44, 242, "● " + p["period"], 12, MINT), text(300, 242, p["note"], 12, MUTED),
+                text(928, 242, "nitishkumar.online", 12, GOLD, MONO, 'text-anchor="end"')]
+    o += foot + ["</g>"]
     return svg(960, 270, f"{p['title']}: {p['kicker'].lower()}. Steps: {', '.join(steps)}.", css + ".lit{opacity:0}", "".join(o))
 
 
@@ -437,7 +517,8 @@ if __name__ == "__main__":
     data = collect(now)
     OUT.mkdir(exist_ok=True)
     files = {"office.svg": office(data, now), "summary.svg": summary(), "capabilities.svg": capabilities(),
-             "report.svg": report(data, now)}
+             "report.svg": report(data, now),
+             "journey.svg": journey()}
     files.update({f"project-{p['slug']}.svg": project_card(p, data) for p in PROJECTS})
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
