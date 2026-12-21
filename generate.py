@@ -48,7 +48,7 @@ PROJECTS = [
          stack="HTML · CSS · JavaScript"),
     dict(repo="PROJECT", slug="face-recognition", title="Face recognition with SVM", kicker="MACHINE-LEARNING NOTEBOOK",
          why="A hands-on classifier: turn face images into feature vectors and train a Support Vector "
-             "Machine to tell three people apart, then measure how often it is right.",
+             "Machine to tell people apart from their faces, then measure how often it is right.",
          steps=["Load images", "Grayscale", "Flatten", "80/20 split", "Train SVC", "Accuracy"],
          stack="Python · scikit-learn"),
 ]
